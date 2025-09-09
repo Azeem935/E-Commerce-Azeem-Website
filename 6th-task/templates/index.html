@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini E-Commerce</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+</head>
+<body>
+  <button id="themeToggle" class="theme-btn">🌗 Toggle Theme</button>
+  <header>
+    <h1>🛍️ Mini E-Commerce</h1>
+  </header>
+
+  <main>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search products..." />
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+      <select id="priceSort">
+        <option value="">Sort by Price</option>
+        <option value="low">Low to High</option>
+        <option value="high">High to Low</option>
+      </select>
+    </div>
+
+    <div id="cartPanel" class="hidden transition-all duration-300"></div>
+
+    <section class="product-grid">
+      <div id="productGrid" class="grid"></div>
+    </section>
+  </main>
+  
+  <div id="updateModal" class="modal">
+    <div class="modal-content">
+      <h3 class="head">Update Product</h3>
+      <input type="text" id="updateName" placeholder="Name" />
+      <input type="number" id="updatePrice" placeholder="Price" />
+      
+      <div style="margin-top: 1rem;">
+        <button onclick="confirmUpdate()">✅ Confirm</button>
+        <button onclick="deleteItem()">🗑️ Delete</button>
+        <button onclick="closeModal()">❌ Cancel</button>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div id="cartItems"></div>
+  <body>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
